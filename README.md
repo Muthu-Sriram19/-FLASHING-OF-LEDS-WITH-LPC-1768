@@ -42,17 +42,38 @@ Header:
 Delay.h, stdutils.h, gpioi.h
 
 # PIN DIAGRAM :
- 
+ <img width="984" height="627" alt="image" src="https://github.com/user-attachments/assets/3e0f929f-f78e-4157-8178-12ca436da8fd" />
+
 
 # CIRCUIT DIAGRAM:
  
- 
+ <img width="768" height="431" alt="image" src="https://github.com/user-attachments/assets/6e7319e9-f0b1-4df2-8f7f-363ba71588fe" />
+
 # PROGRAM:
 
+```
+#include <lpc17xx.h>
+#include "delay.h" //User defined library which conatins the delay routines #include "gpio.h"
+#define LED P1_29 // Led is connected to P1.29
+/* start the main program */ int main()
+{
+SystemInit(); //Clock and PLL configuration
+GPIO_PinFunction(LED,PINSEL_FUNC_0); // Configure Pin for Gpio
+GPIO_PinDirection(LED,OUTPUT); // Configure the pin as OUTPUT GPIO_PinWrite(LED,LOW);
+while(1)
+{
+/* Turn On all the leds and wait for 100ms */
 
+GPIO_PinWrite(LED,HIGH); // Make all the Port pin as high
+DELAY_ms(100);
+GPIO_PinWrite(LED,LOW); // Make all the Port pin as low DELAY_ms(100);
+}
+}
+```
  
 # Output:
 
+<img width="1952" height="2187" alt="led iot" src="https://github.com/user-attachments/assets/5d84c2b7-f528-48c2-834e-55542453c1b5" />
 
 
 
